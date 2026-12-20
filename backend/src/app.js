@@ -15,7 +15,7 @@ app.disable('x-powered-by');
 if (config.isProduction) {
   app.set('trust proxy', 1);
 }
-app.use(cors({ origin: config.frontendOrigin, credentials: true }));
+app.use(cors({ origin: config.frontendOrigins, credentials: true }));
 app.use((request, response, next) => {
   const limit = request.path.startsWith('/api/pre-commit/') ? '32mb' : '1mb';
   return express.json({ limit })(request, response, next);

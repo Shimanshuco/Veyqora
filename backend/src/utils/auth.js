@@ -5,7 +5,7 @@ export const authCookieName = 'veyqora_session';
 export const authCookieOptions = Object.freeze({
   httpOnly: true,
   secure: config.isProduction,
-  sameSite: config.isProduction ? 'none' : 'strict',
+  sameSite: config.isProduction ? 'none' : 'lax',
   path: '/api',
   maxAge: 60 * 60 * 1000,
 });

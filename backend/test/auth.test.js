@@ -2,6 +2,8 @@ import assert from 'node:assert/strict';
 import { after, before, test } from 'node:test';
 
 process.env.JWT_SECRET = 'test-secret-with-more-than-thirty-two-bytes';
+process.env.NODE_ENV = 'test';
+process.env.FRONTEND_ORIGIN = 'http://localhost:5173';
 
 const [
   { default: app },
@@ -77,7 +79,8 @@ test('session tokens are signed for the expected user and audience', () => {
   assert.equal(payload.sub, 'user-123');
   assert.equal(payload.aud, 'veyqora-web');
   assert.equal(auth.authCookieOptions.httpOnly, true);
-  assert.equal(auth.authCookieOptions.sameSite, 'strict');
+  assert.equal(auth.authCookieOptions.secure, false);
+  assert.equal(auth.authCookieOptions.sameSite, 'lax');
   assert.equal(auth.authCookieOptions.path, '/api');
 });
 
@@ -169,5 +172,7 @@ test('logout clears the session cookie', async () => {
   assert.equal(response.status, 204);
   assert.match(response.headers.get('set-cookie'), /veyqora_session=/);
   assert.match(response.headers.get('set-cookie'), /Expires=/);
-  assert.match(response.headers.get('set-cookie'), /Path=\/api\/auth/);
+  assert.match(response.headers.get('set-cookie'), /Path=\/api;/);
+  assert.match(response.headers.get('set-cookie'), /SameSite=Lax/);
+  assert.doesNotMatch(response.headers.get('set-cookie'), /;\s*Secure(?:;|$)/);
 });

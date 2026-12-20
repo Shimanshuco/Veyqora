@@ -19,7 +19,6 @@ export async function login(request, response) {
 export function logout(_request, response) {
   const { maxAge, ...clearOptions } = authCookieOptions;
   response.clearCookie(authCookieName, clearOptions);
-  response.clearCookie(authCookieName, { ...clearOptions, path: '/api/auth' });
   response.status(204).end();
 }
 

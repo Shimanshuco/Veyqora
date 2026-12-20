@@ -42,6 +42,7 @@ export default function App() {
             <Route path="/login" element={<PublicAuthRoute mode="login" />} />
             <Route path="/signup" element={<PublicAuthRoute mode="signup" />} />
             <Route path="/dashboard" element={<ProtectedRoute />} />
+            <Route path="/github" element={<Navigate to="/repositories" replace />} />
             <Route
               path="/repositories"
               element={(

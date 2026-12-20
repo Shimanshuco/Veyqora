@@ -6,9 +6,22 @@ if (!Number.isInteger(parsedPort) || parsedPort < 1 || parsedPort > 65535) {
   throw new Error('PORT must be an integer between 1 and 65535.');
 }
 
+export function normalizeOrigin(origin) {
+  return typeof origin === 'string' ? origin.trim().replace(/\/+$/, '') : '';
+}
+
+const frontendOrigins = [
+  ...new Set(
+    (process.env.FRONTEND_ORIGIN ?? '')
+      .split(',')
+      .map(normalizeOrigin)
+      .filter(Boolean),
+  ),
+];
+
 export const config = Object.freeze({
   port: parsedPort,
-  frontendOrigin: process.env.FRONTEND_ORIGIN ?? 'http://localhost:5173',
+  frontendOrigins: Object.freeze(frontendOrigins),
   mongoUri: process.env.MONGODB_URI,
   jwtSecret: process.env.JWT_SECRET,
   githubTokenEncryptionKey: process.env.GITHUB_TOKEN_ENCRYPTION_KEY,
@@ -17,6 +30,10 @@ export const config = Object.freeze({
 });
 
 export function assertRuntimeConfig() {
+  if (config.frontendOrigins.length === 0) {
+    throw new Error('FRONTEND_ORIGIN must contain at least one allowed origin.');
+  }
+
   if (!config.mongoUri) {
     throw new Error('MONGODB_URI is required to start the API.');
   }
