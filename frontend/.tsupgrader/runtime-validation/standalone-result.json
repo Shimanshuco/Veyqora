@@ -1,0 +1,261 @@
+{
+  "planHash": "1e176377acb70f27d5b208c69bcd34034ce02b095b6137e3f67406bcefeb847d",
+  "phase": "standalone",
+  "recordedAtUtc": "2026-12-20T12:43:07.2215195Z",
+  "retryCount": 1,
+  "resetBaseline": false,
+  "complete": true,
+  "result": {
+    "setupSucceeded": true,
+    "setupDurationMs": 0,
+    "setupFailureOutput": null,
+    "assertions": [
+      {
+        "name": "frontend-production-build",
+        "kind": "process",
+        "verificationMethod": "exit-code",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": 0,
+        "outputSample": "npm warn Unknown env config \u0022scripts-prepend-node-path\u0022. This will stop working in the next major version of npm. See \u0060npm help npmrc\u0060 for supported config options.\r\n\r\n\u003E veyqora-frontend@0.1.0 build\r\n\u003E vite build\r\n\r\n\u001B[36mvite v7.3.8 \u001B[32mbuilding client environment for production...\u001B[36m\u001B[39m\r\ntransforming...\r\n\u001B[32m\u2713\u001B[39m 55 modules transformed.\r\nrendering chunks...\r\ncomputing gzip size...\r\n\u001B[2mdist/\u001B[22m\u001B[32mindex.html                 \u001B[39m\u001B[1m\u001B[2m  0.60 kB\u001B[22m\u001B[1m\u001B[22m\u001B[2m \u2502 gzip:  0.37 kB\u001B[22m\r\n\u001B[2mdist/\u001B[22m\u001B[35massets/index-n68NF7w4.css  \u001B[39m\u001B[1m\u001B[2m 34.19 kB\u001B[22m\u001B[1m\u001B[22m\u001B[2m \u2502 gzip:  7.45 kB\u001B[22m\r\n\u001B[2mdist/\u001B[22m\u001B[36massets/index-Cu__MeXM.js   \u001B[39m\u001B[1m\u001B[2m313.52 kB\u001B[22m\u001B[1m\u001B[22m\u001B[2m \u2502 gzip: 95.82 kB\u001B[22m\r\n\u001B[32m\u2713 built in 674ms\u001B[39m\r\n",
+        "durationMs": 1366
+      },
+      {
+        "name": "tests-pass",
+        "kind": "process",
+        "verificationMethod": "test-results",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": 0,
+        "outputSample": "npm warn Unknown env config \u0022scripts-prepend-node-path\u0022. This will stop working in the next major version of npm. See \u0060npm help npmrc\u0060 for supported config options.\r\n\r\n\u003E veyqora-backend@0.1.0 test\r\n\u003E node --test --test-reporter=tap\r\n\r\nTAP version 13\r\n# Subtest: registration normalizes email and enforces a strong password length\r\nok 1 - registration normalizes email and enforces a strong password length\r\n  ---\r\n  duration_ms: 1.7798\r\n  type: \u0027test\u0027\r\n  ...\r\n# Subtest: login normalizes email and rejects malformed credentials\r\nok 2 - login normalizes email and rejects malformed credentials\r\n  ---\r\n  duration_ms: 0.144\r\n  type: \u0027test\u0027\r\n  ...\r\n# Subtest: session tokens are signed for the expected user and audience\r\nok 3 - session tokens are signed for the expected user and audience\r\n  ---\r\n  duration_ms: 2.3476\r\n  type: \u0027test\u0027\r\n  ...\r\n# Subtest: password hashes are excluded from normal user queries\r\nok 4 - password hashes are excluded from normal user queries\r\n  ---\r\n  duration_ms: 0.1212\r\n  type: \u0027test\u0027\r\n  ...\r\n# Subtest: protected profile endpoint rejects unauthenticated requests\r\nok 5 - protected profile endpoint rejects unauthenticated requests\r\n  ---\r\n  duration_ms: 39.2175\r\n  type: \u0027test\u0027\r\n  ...\r\n# Subtest: current-user endpoint migrates an existing session to the shared API cookie path\r\nok 6 - current-user endpoint migrates an existing session to the shared API cookie path\r\n  ---\r\n  duration_ms: 6.5864\r\n  type: \u0027test\u0027\r\n  ...\r\n# Subtest: registration endpoint returns validation errors without touching the database\r\nok 7 - registration endpoint returns validation errors without touching the database\r\n  ---\r\n  duration_ms: 28.6143\r\n  type: \u0027test\u0027\r\n  ...\r\n# Subtest: malformed JSON receives a client error response\r\nok 8 - malformed JSON receives a client error response\r\n  ---\r\n  duration_ms: 3.4773\r\n  type: \u0027test\u0027\r\n  ...\r\n# Subtest: authentication mutations reject requests from untrusted origins\r\nok 9 - authentication mutations reject requests from untrusted origins\r\n  ---\r\n  duration_ms: 1.6586\r\n  type: \u0027test\u0027\r\n  ...\r\n# Subtest: logout clears the session cookie\r\nok 10 - logout clears the session cookie\r\n  ---\r\n  duration_ms: 1.4754\r\n  type: \u0027test\u0027\r\n  ...\r\n# Subtest: GitHub connection lifecycle submits, replaces, analyzes, saves, and disconnects per-user data\r\nok 11 - GitHub connection lifecycle submits, replaces, analyzes, saves, and disconnects per-user data\r\n  ---\r\n  duration_ms: 97.6189\r\n  type: \u0027test\u0027\r\n  ...\r\n# Subtest: GitHub tokens encrypt and decrypt without storing plaintext\r\nok 12 - GitHub tokens encrypt and decrypt without storing plaintext\r\n  ---\r\n  duration_ms: 1.616\r\n  type: \u0027test\u0027\r\n  ...\r\n# Subtest: GitHub token input accepts a raw token or a Bearer-prefixed value\r\nok 13 - GitHub token input accepts a raw token or a Bearer-prefixed value\r\n  ---\r\n  duration_ms: 0.1896\r\n  type: \u0027test\u0027\r\n  ...\r\n# Subtest: encrypted GitHub token fields are excluded from normal database reads\r\nok 14 - encrypted GitHub token fields are excluded from normal database reads\r\n  ---\r\n  duration_ms: 0.2855\r\n  type: \u0027test\u0027\r\n  ...\r\n# Subtest: GitHub profile lookup uses a bearer token without returning it\r\nok 15 - GitHub profile lookup uses a bearer token without returning it\r\n  ---\r\n  duration_ms: 12.8624\r\n  type: \u0027test\u0027\r\n  ...\r\n# Subtest: invalid GitHub credentials return actionable guidance without echoing the token\r\nok 16 - invalid GitHub credentials return actionable guidance without echoing the token\r\n  ---\r\n  duration_ms: 0.919\r\n  type: \u0027test\u0027\r\n  ...\r\n# Subtest: repository and commit responses are reduced to safe fields\r\nok 17 - repository and commit responses are reduced to safe fields\r\n  ---\r\n  duration_ms: 1.0845\r\n  type: \u0027test\u0027\r\n  ...\r\n# Subtest: commit diff response is bounded and invalid repository paths are rejected\r\nok 18 - commit diff response is bounded and invalid repository paths are rejected\r\n  ---\r\n  duration_ms: 3.5307\r\n  type: \u0027test\u0027\r\n  ...\r\n# Subtest: commit details are bounded and mapped to the analysis input contract\r\nok 19 - commit details are bounded and mapped to the analysis input contract\r\n  ---\r\n  duration_ms: \n\u2026[truncated]",
+        "durationMs": 1313,
+        "testResults": {
+          "testFramework": "unknown",
+          "runnerDetectedFrom": "none",
+          "testsTotal": 0,
+          "testsPassed": 0,
+          "testsFailed": 0,
+          "testsSkipped": 0,
+          "parseFailed": true
+        }
+      },
+      {
+        "name": "analysis-engine-tests-pass",
+        "kind": "process",
+        "verificationMethod": "exit-code",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": 0,
+        "outputSample": "test_extracts_added_and_removed_imports_and_links_changed_modules (test_commit_analysis.CommitAnalysisTests.test_extracts_added_and_removed_imports_and_links_changed_modules) ... ok\r\ntest_extracts_added_and_updated_package_json_dependencies (test_commit_analysis.CommitAnalysisTests.test_extracts_added_and_updated_package_json_dependencies) ... ok\r\ntest_handles_files_without_text_patches_and_does_not_resolve_outside_paths (test_commit_analysis.CommitAnalysisTests.test_handles_files_without_text_patches_and_does_not_resolve_outside_paths) ... ok\r\ntest_identifies_python_imports_and_dependency_manifests (test_commit_analysis.CommitAnalysisTests.test_identifies_python_imports_and_dependency_manifests) ... ok\r\ntest_builds_reverse_paths_and_finds_unchanged_dependents (test_repository_graph.RepositoryGraphTests.test_builds_reverse_paths_and_finds_unchanged_dependents) ... ok\r\ntest_classifies_resolved_and_unresolved_dynamic_imports (test_repository_graph.RepositoryGraphTests.test_classifies_resolved_and_unresolved_dynamic_imports) ... ok\r\ntest_compares_changed_function_signatures_and_detects_python_and_java_imports (test_repository_graph.RepositoryGraphTests.test_compares_changed_function_signatures_and_detects_python_and_java_imports) ... ok\r\ntest_detects_static_express_endpoint_changes (test_repository_graph.RepositoryGraphTests.test_detects_static_express_endpoint_changes) ... ok\r\ntest_extracts_import_bindings_and_marks_dynamic_expressions_unresolved (test_repository_graph.RepositoryGraphTests.test_extracts_import_bindings_and_marks_dynamic_expressions_unresolved) ... ok\r\ntest_reads_only_supported_repository_source_and_rejects_traversal_paths (test_repository_graph.RepositoryGraphTests.test_reads_only_supported_repository_source_and_rejects_traversal_paths) ... ok\r\ntest_resolves_tsconfig_aliases_and_lists_every_importer_of_referenced_modules (test_repository_graph.RepositoryGraphTests.test_resolves_tsconfig_aliases_and_lists_every_importer_of_referenced_modules) ... ok\r\ntest_analysis_endpoint_includes_the_evaluated_prediction (test_risk_predictor.RiskPredictorTests.test_analysis_endpoint_includes_the_evaluated_prediction) ... ok\r\ntest_extracts_only_bounded_change_metadata_features (test_risk_predictor.RiskPredictorTests.test_extracts_only_bounded_change_metadata_features) ... ok\r\ntest_returns_no_score_when_labeled_history_is_insufficient (test_risk_predictor.RiskPredictorTests.test_returns_no_score_when_labeled_history_is_insufficient) ... ok\r\ntest_trains_evaluates_and_explains_a_baseline_on_labeled_history (test_risk_predictor.RiskPredictorTests.test_trains_evaluates_and_explains_a_baseline_on_labeled_history) ... ok\r\ntest_withholds_score_when_cross_validation_is_at_chance (test_risk_predictor.RiskPredictorTests.test_withholds_score_when_cross_validation_is_at_chance) ... ok\r\n\r\n----------------------------------------------------------------------\r\nRan 16 tests in 0.124s\r\n\r\nOK\r\n",
+        "durationMs": 1905
+      },
+      {
+        "name": "frontend-login-route-200",
+        "kind": "http-probe",
+        "verificationMethod": "http-status",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": null,
+        "outputSample": "HTTP 200\n\u003C!doctype html\u003E\r\n\u003Chtml lang=\u0022en\u0022\u003E\r\n  \u003Chead\u003E\n    \u003Cscript type=\u0022module\u0022\u003Eimport { injectIntoGlobalHook } from \u0022/@react-refresh\u0022;\ninjectIntoGlobalHook(window);\nwindow.$RefreshReg$ = () =\u003E {};\nwindow.$RefreshSig$ = () =\u003E (type) =\u003E type;\u003C/script\u003E\n\n    \u003Cscript type=\u0022module\u0022 src=\u0022/@vite/client\u0022\u003E\u003C/script\u003E\n\r\n    \u003Cmeta charset=\u0022UTF-8\u0022 /\u003E\r\n    \u003Cmeta name=\u0022viewport\u0022 content=\u0022width=device-width, initial-scale=1.0\u0022 /\u003E\r\n    \u003Cmeta name=\u0022theme-color\u0022 content=\u0022#0b1020\u0022 /\u003E\r\n    \u003Cmeta name=\u0022description\u0022 content=\u0022Understand the potential impact of code changes before they cause failures.\u0022 /\u003E\r\n    \u003Ctitle\u003EVEYQORA | Change impact intelligence\u003C/title\u003E\r\n  \u003C/head\u003E\r\n  \u003Cbody\u003E\r\n    \u003Cdiv id=\u0022root\u0022\u003E\u003C/div\u003E\r\n    \u003Cscript type=\u0022module\u0022 src=\u0022/src/main.jsx\u0022\u003E\u003C/script\u003E\r\n  \u003C/body\u003E\r\n\u003C/html\u003E\r\n\n--- server output ---\nnpm warn Unknown env config \u0022scripts-prepend-node-path\u0022. This will stop working in the next major version of npm. See \u0060npm help npmrc\u0060 for supported config options.\r\n\r\n\u003E veyqora-frontend@0.1.0 dev\r\n\u003E vite --host 127.0.0.1 --port 5175 --strictPort\r\n\r\n\r\n  \u001B[32m\u001B[1mVITE\u001B[22m v7.3.8\u001B[39m  \u001B[2mready in \u001B[0m\u001B[1m263\u001B[22m\u001B[2m\u001B[0m ms\u001B[22m\r\n\r\n  \u001B[32m\u279C\u001B[39m  \u001B[1mLocal\u001B[22m:   \u001B[36mhttp://127.0.0.1:\u001B[1m5175\u001B[22m/\u001B[39m\r\n",
+        "durationMs": 1042
+      },
+      {
+        "name": "backend-health-200",
+        "kind": "http-probe",
+        "verificationMethod": "http-status",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": null,
+        "outputSample": "HTTP 200\n{\u0022service\u0022:\u0022veyqora-api\u0022,\u0022status\u0022:\u0022ok\u0022,\u0022timestamp\u0022:\u00222026-12-20T12:43:05.175Z\u0022}\n--- server output ---\nnpm warn Unknown env config \u0022scripts-prepend-node-path\u0022. This will stop working in the next major version of npm. See \u0060npm help npmrc\u0060 for supported config options.\r\n\r\n\u003E veyqora-backend@0.1.0 start\r\n\u003E node src/server.js\r\n\r\nVEYQORA API listening on http://localhost:5501\r\n",
+        "durationMs": 2053
+      },
+      {
+        "name": "analysis-engine-health-200",
+        "kind": "http-probe",
+        "verificationMethod": "http-status",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": null,
+        "outputSample": "HTTP 200\n{\u0022service\u0022:\u0022veyqora-analysis-engine\u0022,\u0022status\u0022:\u0022ok\u0022,\u0022timestamp\u0022:\u00222026-12-20T12:43:07.218535\u002B00:00\u0022}\n--- server output ---\nINFO:     Started server process [22780]\r\nINFO:     Waiting for application startup.\r\nINFO:     Application startup complete.\r\nINFO:     Uvicorn running on http://127.0.0.1:8001 (Press CTRL\u002BC to quit)\r\nINFO:     127.0.0.1:61298 - \u0022GET /health HTTP/1.1\u0022 200 OK\r\n",
+        "durationMs": 2041
+      }
+    ],
+    "executions": [
+      {
+        "source": "frontend-production-build",
+        "resolvedExecutable": "C:\\Program Files\\nodejs\\npm.cmd",
+        "args": [
+          "run",
+          "build"
+        ],
+        "cwd": "E:\\04 CODING AND DEVELOPMENT\\Projects\\Veyqora\\frontend",
+        "env": {},
+        "prependPath": [],
+        "platform": "win32",
+        "nodeExecutable": "C:\\Program Files\\nodejs\\node.EXE",
+        "nodeVersion": "v26.14.0",
+        "packageManager": "npm",
+        "packageManagerExecutable": "C:\\Program Files\\nodejs\\npm.cmd",
+        "packageManagerVersion": "11.21.3",
+        "cleanup": {
+          "RootProcessId": 14008,
+          "Completed": true,
+          "ProcessesObserved": 12,
+          "ProcessesTerminated": 1,
+          "Failure": null
+        }
+      },
+      {
+        "source": "tests-pass",
+        "resolvedExecutable": "C:\\Program Files\\nodejs\\npm.cmd",
+        "args": [
+          "test",
+          "--",
+          "--test-reporter=tap"
+        ],
+        "cwd": "E:\\04 CODING AND DEVELOPMENT\\Projects\\Veyqora\\backend",
+        "env": {},
+        "prependPath": [],
+        "platform": "win32",
+        "nodeExecutable": "C:\\Program Files\\nodejs\\node.EXE",
+        "nodeVersion": "v26.14.0",
+        "packageManager": "npm",
+        "packageManagerExecutable": "C:\\Program Files\\nodejs\\npm.cmd",
+        "packageManagerVersion": "11.21.3",
+        "cleanup": {
+          "RootProcessId": 25980,
+          "Completed": true,
+          "ProcessesObserved": 11,
+          "ProcessesTerminated": 1,
+          "Failure": null
+        }
+      },
+      {
+        "source": "analysis-engine-tests-pass",
+        "resolvedExecutable": "E:\\04 CODING AND DEVELOPMENT\\Projects\\Veyqora\\analysis-engine\\.venv\\Scripts\\python.exe",
+        "args": [
+          "-m",
+          "unittest",
+          "discover",
+          "-s",
+          "tests",
+          "-v"
+        ],
+        "cwd": "E:\\04 CODING AND DEVELOPMENT\\Projects\\Veyqora\\analysis-engine",
+        "env": {},
+        "prependPath": [],
+        "platform": "win32",
+        "nodeExecutable": null,
+        "nodeVersion": null,
+        "packageManager": null,
+        "packageManagerExecutable": null,
+        "packageManagerVersion": null,
+        "cleanup": {
+          "RootProcessId": 21956,
+          "Completed": true,
+          "ProcessesObserved": 3,
+          "ProcessesTerminated": 1,
+          "Failure": null
+        }
+      },
+      {
+        "source": "frontend-login-route-200",
+        "resolvedExecutable": "C:\\Program Files\\nodejs\\npm.cmd",
+        "args": [
+          "run",
+          "dev",
+          "--",
+          "--host",
+          "127.0.0.1",
+          "--port",
+          "5175",
+          "--strictPort"
+        ],
+        "cwd": "E:\\04 CODING AND DEVELOPMENT\\Projects\\Veyqora\\frontend",
+        "env": {},
+        "prependPath": [],
+        "platform": "win32",
+        "nodeExecutable": "C:\\Program Files\\nodejs\\node.EXE",
+        "nodeVersion": "v26.14.0",
+        "packageManager": "npm",
+        "packageManagerExecutable": "C:\\Program Files\\nodejs\\npm.cmd",
+        "packageManagerVersion": "11.21.3",
+        "cleanup": {
+          "RootProcessId": 10404,
+          "Completed": true,
+          "ProcessesObserved": 12,
+          "ProcessesTerminated": 6,
+          "Failure": null
+        }
+      },
+      {
+        "source": "backend-health-200",
+        "resolvedExecutable": "C:\\Program Files\\nodejs\\npm.cmd",
+        "args": [
+          "run",
+          "start"
+        ],
+        "cwd": "E:\\04 CODING AND DEVELOPMENT\\Projects\\Veyqora\\backend",
+        "env": {
+          "PORT": "5501",
+          "ANALYSIS_ENGINE_URL": "http://127.0.0.1:8001"
+        },
+        "prependPath": [],
+        "platform": "win32",
+        "nodeExecutable": "C:\\Program Files\\nodejs\\node.EXE",
+        "nodeVersion": "v26.14.0",
+        "packageManager": "npm",
+        "packageManagerExecutable": "C:\\Program Files\\nodejs\\npm.cmd",
+        "packageManagerVersion": "11.21.3",
+        "cleanup": {
+          "RootProcessId": 25648,
+          "Completed": true,
+          "ProcessesObserved": 7,
+          "ProcessesTerminated": 5,
+          "Failure": null
+        }
+      },
+      {
+        "source": "analysis-engine-health-200",
+        "resolvedExecutable": "E:\\04 CODING AND DEVELOPMENT\\Projects\\Veyqora\\analysis-engine\\.venv\\Scripts\\python.exe",
+        "args": [
+          "-m",
+          "uvicorn",
+          "app.main:app",
+          "--host",
+          "127.0.0.1",
+          "--port",
+          "8001"
+        ],
+        "cwd": "E:\\04 CODING AND DEVELOPMENT\\Projects\\Veyqora\\analysis-engine",
+        "env": {},
+        "prependPath": [],
+        "platform": "win32",
+        "nodeExecutable": null,
+        "nodeVersion": null,
+        "packageManager": null,
+        "packageManagerExecutable": null,
+        "packageManagerVersion": null,
+        "cleanup": {
+          "RootProcessId": 30412,
+          "Completed": true,
+          "ProcessesObserved": 3,
+          "ProcessesTerminated": 3,
+          "Failure": null
+        }
+      }
+    ]
+  }
+}

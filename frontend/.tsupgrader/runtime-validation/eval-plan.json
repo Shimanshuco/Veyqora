@@ -1,0 +1,70 @@
+{
+  "projectType": "webapp",
+  "assertions": [
+    {
+      "name": "frontend-production-build",
+      "kind": "process",
+      "command": "npm",
+      "args": ["run", "build"],
+      "verificationMethod": "exit-code",
+      "expected": "0",
+      "timeoutSeconds": 300
+    },
+    {
+      "name": "tests-pass",
+      "kind": "process",
+      "command": "npm",
+      "args": ["test", "--", "--test-reporter=tap"],
+      "cwd": "E:\\04 CODING AND DEVELOPMENT\\Projects\\Veyqora\\backend",
+      "verificationMethod": "test-results",
+      "expected": "0",
+      "timeoutSeconds": 300
+    },
+    {
+      "name": "analysis-engine-tests-pass",
+      "kind": "process",
+      "command": "E:\\04 CODING AND DEVELOPMENT\\Projects\\Veyqora\\analysis-engine\\.venv\\Scripts\\python.exe",
+      "args": ["-m", "unittest", "discover", "-s", "tests", "-v"],
+      "cwd": "E:\\04 CODING AND DEVELOPMENT\\Projects\\Veyqora\\analysis-engine",
+      "verificationMethod": "exit-code",
+      "expected": "0",
+      "timeoutSeconds": 300
+    },
+    {
+      "name": "frontend-login-route-200",
+      "kind": "http-probe",
+      "startCommand": "npm",
+      "startArgs": ["run", "dev", "--", "--host", "127.0.0.1", "--port", "5175", "--strictPort"],
+      "url": "http://127.0.0.1:5175/login",
+      "verificationMethod": "http-status",
+      "expected": "200",
+      "timeoutSeconds": 120
+    },
+    {
+      "name": "backend-health-200",
+      "kind": "http-probe",
+      "startCommand": "npm",
+      "startArgs": ["run", "start"],
+      "cwd": "E:\\04 CODING AND DEVELOPMENT\\Projects\\Veyqora\\backend",
+      "env": {
+        "PORT": "5501",
+        "ANALYSIS_ENGINE_URL": "http://127.0.0.1:8001"
+      },
+      "url": "http://127.0.0.1:5501/api/health",
+      "verificationMethod": "http-status",
+      "expected": "200",
+      "timeoutSeconds": 120
+    },
+    {
+      "name": "analysis-engine-health-200",
+      "kind": "http-probe",
+      "startCommand": "E:\\04 CODING AND DEVELOPMENT\\Projects\\Veyqora\\analysis-engine\\.venv\\Scripts\\python.exe",
+      "startArgs": ["-m", "uvicorn", "app.main:app", "--host", "127.0.0.1", "--port", "8001"],
+      "cwd": "E:\\04 CODING AND DEVELOPMENT\\Projects\\Veyqora\\analysis-engine",
+      "url": "http://127.0.0.1:8001/health",
+      "verificationMethod": "http-status",
+      "expected": "200",
+      "timeoutSeconds": 120
+    }
+  ]
+}
