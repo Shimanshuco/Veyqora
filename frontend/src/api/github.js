@@ -1,4 +1,4 @@
-const apiBaseUrl = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000';
+import { apiBaseUrl } from './config.js';
 
 export async function githubRequest(path, options = {}) {
   const response = await fetch(`${apiBaseUrl}/api/github${path}`, {
