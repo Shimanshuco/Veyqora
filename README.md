@@ -42,7 +42,7 @@ MongoDB is the selected database because VEYQORA's application requirements spec
 ## Prerequisites
 
 - Node.js 20.19+ (or 22.12+) and npm
-- Python 3.10+ for the analysis service
+- Python 3.11+ for the analysis service
 
 The frontend can be viewed without a database. Registration and login require a running MongoDB instance.
 
@@ -157,6 +157,18 @@ No score is returned unless there are at least 30 labeled commits, at least 5 in
 ## Environment
 
 Copy each service's `.env.example` to `.env` before changing local configuration. Do not commit `.env` files or place access tokens in frontend environment variables. Only variables prefixed with `VITE_` are intended for the browser.
+
+## Render: Python analysis service
+
+For a native Render Python web service, set the root directory to `analysis-engine`, use Python 3.11 or newer, and configure:
+
+```text
+Build command: CARGO_HOME=/tmp/cargo pip install -r requirements.txt
+Start command: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+Health check path: /health
+```
+
+`tree-sitter-language-pack` is pinned to 2.0.0 because its Linux x86-64 wheel supports glibc 2.34; newer tested releases require glibc 2.38 and otherwise fall back to a Rust build. The writable `CARGO_HOME` also prevents Cargo cache writes from targeting Render's read-only `/usr/local/cargo` if a source build is needed. Keep this analysis service private or add authenticated service-to-service access before exposing it publicly.
 
 ## Next milestones
 
